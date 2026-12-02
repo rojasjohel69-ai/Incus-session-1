@@ -1,0 +1,61 @@
+#Installation of Incus
+#See the process documentated and explained in Session1.md
+
+1.sudo pacman -S incus
+2.sudo systemctl emable --now incus
+
+#Add your user to incus-admin
+3.sudo usermod -aG incus-admin $USER
+
+4.incus admin init --minimal
+#Begun the minimal mode to save RAM
+5.sudo incus network list
+
+It should show this:
+┌──────────┬──────────┬─────────┬────────────────┬───────────────────────────┬─────────────┬─────────┬─────────┐
+│   NAME   │   TYPE   │ MANAGED │      IPV4      │           IPV6            │ DESCRIPTION │ USED BY │  STATE  │
+├──────────┼──────────┼─────────┼────────────────┼───────────────────────────┼─────────────┼─────────┼─────────┤
+│ docker0  │ bridge   │ NO      │                │                           │             │ 0       │         │
+├──────────┼──────────┼─────────┼────────────────┼───────────────────────────┼─────────────┼─────────┼─────────┤
+│ enp2s0   │ physical │ NO      │                │                           │             │ 0       │         │
+├──────────┼──────────┼─────────┼────────────────┼───────────────────────────┼─────────────┼─────────┼─────────┤
+│ incusbr0 │ bridge   │ YES     │ 10.76.142.1/24 │ fd42:5b89:e9fe:9b58::1/64 │             │ 1       │ CREATED │
+├──────────┼──────────┼─────────┼────────────────┼───────────────────────────┼─────────────┼─────────┼─────────┤
+│ lo       │ loopback │ NO      │                │                           │             │ 0       │         │
+├──────────┼──────────┼─────────┼────────────────┼───────────────────────────┼─────────────┼─────────┼─────────┤
+│ wlo1     │ physical │ NO      │                │                           │             │ 0       │         │
+└──────────┴──────────┴─────────┴────────────────┴───────────────────────────┴─────────────┴─────────┴─────────┘
+
+If 'incusbr0' appears, is ok. To run the network nodes of Alpine and Debian
+
+6. incus shell <alpine name>
+
+7. incus exec <debian name> -- bash
+
+8. incus image list
+
+9. incus launch images:debian/12 my-debian
+
+10. echo "root:1000000:1000000000" | sudo tee -a /etc/subuid /etc/subgid
+
+11. incus launch images:alpine/3.22 my-alpine
+
+11;1. sudo incus list
+#DEBIAN TESTING
+
+12. sudo apt update
+13. sudo apt install htop
+14. sudo nmap -sV -sC <Debian IP>
+15. sudo apt install nmap
+16. nmap -sV -sC <alpine IP>
+
+17. sudo pacman -S tcpdump (If you don' have it)
+
+18. apk update
+ 
+19. apk add htop
+
+20. incus stop my-debian
+
+21. incus stop my-alpine
+
