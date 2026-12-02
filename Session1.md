@@ -30,6 +30,7 @@ Once you have enter to the Debian shell with the command 7, it should show this
 
 > root@my-debian:~#
 
+
 Then, I created the alpine instance. I begun with Debian updating the packages list
 and installing htop, so it works. You can watch the instances' IpP with the commad 11;1
 , the next test it's with Nmap and it was curios, so I installed Nmap in Debian
@@ -38,4 +39,4 @@ To watch if there's data traffic between the instances, I decided to use tcpdump
 To generate the traffic, I execute curl in the Debian instance and the traffics appeared in the CLI 
 with the tool listening
 The, I installed htop in alpine with the command 19
-To stop the incus instances, only run the commands
+To stop the incus instances, only run the commands 20 and 21
